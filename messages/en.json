@@ -1,0 +1,115 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "app_title": "Aiya Launcher",
+  "loading": "Loading...",
+  "tooltip_disable_auto_hide": "Disable Auto Hide",
+  "tooltip_enable_auto_hide": "Enable Auto Hide",
+  "tooltip_close": "Close",
+  "tooltip_clear": "Clear",
+  "tooltip_browse": "Browse",
+
+  "launcher_empty_no_items": "No items in this group.",
+  "launcher_empty_open_settings": "Open Settings to add launcher items.",
+
+  "settings_title": "Settings",
+  "settings_general": "General",
+  "settings_groups": "Groups",
+  "settings_items": "Launcher Items",
+
+  "settings_hotkey_label": "Global Hotkey",
+  "settings_hotkey_desc": "Keyboard shortcut to show/hide the launcher",
+  "settings_hotkey_placeholder": "Alt+Space",
+
+  "settings_startup_label": "Start with Windows",
+  "settings_startup_desc": "Automatically launch on system startup",
+
+  "settings_theme_label": "Theme",
+  "settings_theme_desc": "Appearance of the launcher",
+  "theme_system": "System",
+  "theme_light": "Light",
+  "theme_dark": "Dark",
+
+  "settings_always_on_top_label": "Always on Top",
+  "settings_always_on_top_desc": "Keep the launcher window above other windows",
+
+  "settings_language_label": "Language",
+  "settings_language_desc": "Display language of the launcher interface",
+  "lang_en": "English",
+  "lang_zh": "中文",
+
+  "toggle_on": "ON",
+  "toggle_off": "OFF",
+
+  "btn_add_group": "Add Group",
+  "btn_add_item": "Add Item",
+  "btn_cancel": "Cancel",
+  "btn_save": "Save",
+  "btn_edit_group": "Edit Group",
+  "btn_delete_group": "Delete Group",
+  "btn_edit": "Edit",
+  "btn_delete": "Delete",
+  "btn_choose_icon": "Choose icon...",
+
+  "empty_no_groups": "No groups yet. Click \"Add Group\" to create one.",
+  "empty_create_group_first": "Create a group first, then add items.",
+  "empty_no_items_in_group": "No items in this group. Click \"Add Item\" to add one.",
+
+  "group_count_items": "{count} items",
+  "group_select_label": "Group:",
+
+  "modal_add_group": "Add Group",
+  "modal_edit_group": "Edit Group",
+  "modal_add_item": "Add Launcher Item",
+  "modal_edit_item": "Edit Launcher Item",
+  "modal_item_subtitle": "Type: {type} — Group: {group}",
+
+  "field_group_name": "Group Name",
+  "field_launch_type": "Launch Type",
+  "field_group_icon": "Group Icon",
+  "field_name": "Name",
+  "field_url": "URL",
+  "field_program_path": "Program Path",
+  "field_startup_directory": "Startup Directory",
+  "field_args_optional": "Arguments (optional)",
+  "field_command_line": "Command Line",
+  "field_icon": "Icon",
+  "field_system_app": "System App",
+
+  "launch_type_program": "Program (.exe)",
+  "launch_type_url": "URL (Website)",
+  "launch_type_system_app": "System App",
+  "launch_type_shell": "Shell Command",
+  "launch_type_help": "All items in this group will launch using this method.",
+
+  "placeholder_group_name": "My Group",
+  "placeholder_app_name": "My App",
+  "placeholder_url": "https://example.com",
+  "placeholder_program_path": "C:\\path\\to\\app.exe",
+  "placeholder_startup_directory": "C:\\path\\to\\project",
+  "placeholder_args": "--flag",
+  "placeholder_command_line": "npm run dev",
+  "placeholder_select": "Select...",
+
+  "confirm_delete_group": "Delete group \"{name}\" and all its items?",
+  "confirm_delete_item": "Delete \"{name}\"?",
+
+  "item_type_program": "Program",
+  "item_type_url": "URL",
+  "item_type_system_app": "System App",
+  "item_type_shell": "Shell",
+
+  "system_app_calculator": "Calculator",
+  "system_app_notepad": "Notepad",
+  "system_app_screenshot": "Snipping Tool",
+  "system_app_cmd": "Command Prompt",
+  "system_app_explorer": "File Explorer",
+  "system_app_taskmgr": "Task Manager",
+  "system_app_powershell": "PowerShell",
+  "system_app_control_panel": "Control Panel",
+  "system_app_paint": "Paint",
+
+  "tray_show": "Show",
+  "tray_settings": "Settings",
+  "tray_quit": "Quit",
+  "settings_window_title": "Settings - Aiya Launcher"
+}

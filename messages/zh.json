@@ -1,0 +1,115 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "app_title": "Aiya 启动器",
+  "loading": "加载中...",
+  "tooltip_disable_auto_hide": "关闭自动隐藏",
+  "tooltip_enable_auto_hide": "开启自动隐藏",
+  "tooltip_close": "关闭",
+  "tooltip_clear": "清除",
+  "tooltip_browse": "浏览",
+
+  "launcher_empty_no_items": "此分组暂无项目。",
+  "launcher_empty_open_settings": "打开设置以添加启动项。",
+
+  "settings_title": "设置",
+  "settings_general": "常规",
+  "settings_groups": "分组",
+  "settings_items": "启动项",
+
+  "settings_hotkey_label": "全局快捷键",
+  "settings_hotkey_desc": "显示/隐藏启动器的键盘快捷键",
+  "settings_hotkey_placeholder": "Alt+Space",
+
+  "settings_startup_label": "开机自启",
+  "settings_startup_desc": "系统启动时自动运行",
+
+  "settings_theme_label": "主题",
+  "settings_theme_desc": "启动器的外观",
+  "theme_system": "跟随系统",
+  "theme_light": "浅色",
+  "theme_dark": "深色",
+
+  "settings_always_on_top_label": "窗口置顶",
+  "settings_always_on_top_desc": "保持启动器窗口在其他窗口之上",
+
+  "settings_language_label": "语言",
+  "settings_language_desc": "启动器界面的显示语言",
+  "lang_en": "English",
+  "lang_zh": "中文",
+
+  "toggle_on": "开",
+  "toggle_off": "关",
+
+  "btn_add_group": "添加分组",
+  "btn_add_item": "添加项目",
+  "btn_cancel": "取消",
+  "btn_save": "保存",
+  "btn_edit_group": "编辑分组",
+  "btn_delete_group": "删除分组",
+  "btn_edit": "编辑",
+  "btn_delete": "删除",
+  "btn_choose_icon": "选择图标...",
+
+  "empty_no_groups": "尚无分组。点击\"添加分组\"创建一个。",
+  "empty_create_group_first": "请先创建一个分组，然后再添加项目。",
+  "empty_no_items_in_group": "此分组暂无项目。点击\"添加项目\"添加一个。",
+
+  "group_count_items": "{count} 项",
+  "group_select_label": "分组：",
+
+  "modal_add_group": "添加分组",
+  "modal_edit_group": "编辑分组",
+  "modal_add_item": "添加启动项",
+  "modal_edit_item": "编辑启动项",
+  "modal_item_subtitle": "类型：{type} — 分组：{group}",
+
+  "field_group_name": "分组名称",
+  "field_launch_type": "启动类型",
+  "field_group_icon": "分组图标",
+  "field_name": "名称",
+  "field_url": "网址",
+  "field_program_path": "程序路径",
+  "field_startup_directory": "启动目录",
+  "field_args_optional": "参数（可选）",
+  "field_command_line": "命令行",
+  "field_icon": "图标",
+  "field_system_app": "系统应用",
+
+  "launch_type_program": "程序（.exe）",
+  "launch_type_url": "网址（网站）",
+  "launch_type_system_app": "系统应用",
+  "launch_type_shell": "Shell 命令",
+  "launch_type_help": "此分组中的所有项目都将使用此方式启动。",
+
+  "placeholder_group_name": "我的分组",
+  "placeholder_app_name": "我的应用",
+  "placeholder_url": "https://example.com",
+  "placeholder_program_path": "C:\\path\\to\\app.exe",
+  "placeholder_startup_directory": "C:\\path\\to\\project",
+  "placeholder_args": "--flag",
+  "placeholder_command_line": "npm run dev",
+  "placeholder_select": "请选择...",
+
+  "confirm_delete_group": "确定删除分组\"{name}\"及其所有项目吗？",
+  "confirm_delete_item": "确定删除\"{name}\"吗？",
+
+  "item_type_program": "程序",
+  "item_type_url": "网址",
+  "item_type_system_app": "系统应用",
+  "item_type_shell": "Shell",
+
+  "system_app_calculator": "计算器",
+  "system_app_notepad": "记事本",
+  "system_app_screenshot": "截图工具",
+  "system_app_cmd": "命令提示符",
+  "system_app_explorer": "文件资源管理器",
+  "system_app_taskmgr": "任务管理器",
+  "system_app_powershell": "PowerShell",
+  "system_app_control_panel": "控制面板",
+  "system_app_paint": "画图",
+
+  "tray_show": "显示",
+  "tray_settings": "设置",
+  "tray_quit": "退出",
+  "settings_window_title": "设置 - Aiya 启动器"
+}
