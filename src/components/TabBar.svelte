@@ -11,8 +11,10 @@
   let { groups, activeGroupId, onSelectGroup }: Props = $props();
 </script>
 
-<div class="tab-bar">
-  <div class="tabs">
+<div
+  class="flex items-center gap-1 pt-1.5 px-2 pb-2 bg-transparent shrink-0 min-w-0 overflow-hidden"
+>
+  <div class="tabs flex gap-1 flex-1 min-w-0 overflow-x-auto overflow-y-hidden">
     {#each groups as group}
       <button
         class="tab"
@@ -20,58 +22,39 @@
         onclick={() => onSelectGroup(group.id)}
       >
         <Icon icon={group.icon} size={14} />
-        <span class="tab-label">{group.name}</span>
+        <span class="text-xs">{group.name}</span>
       </button>
     {/each}
   </div>
 </div>
 
 <style>
-  .tab-bar {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 6px 8px;
-    border-top: 1px solid var(--border-color);
-    background: var(--bg-color);
-    flex-shrink: 0;
-    overflow-x: auto;
-  }
+  /* Tailwind v4 requires `@reference` so `@apply` inside scoped Svelte
+     styles can resolve utilities from the project's design system. */
+  @reference '../assets/global.css';
 
+  /* Hide the horizontal scrollbar on the tab row. Firefox uses
+     `scrollbar-width`; WebKit needs the pseudo-element. Tailwind v4 doesn't
+     ship utilities for either, so a tiny rule stays here. */
   .tabs {
-    display: flex;
-    gap: 4px;
-    flex: 1;
-    overflow-x: auto;
+    scrollbar-width: none;
   }
 
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* `@apply` collapses the base + hover state into one selector, then
+     `.tab.active` overrides for the selected group. Keeping it here avoids
+     repeating ~10 utility classes across the base/hover/active variants. */
   .tab {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 5px 14px;
-    border: none;
-    border-radius: 6px;
-    background: transparent;
-    color: var(--text-secondary);
-    cursor: pointer;
-    font-size: 12px;
-    white-space: nowrap;
-    transition: background 0.15s, color 0.15s;
-    flex-shrink: 0;
-  }
-
-  .tab:hover {
-    background: var(--hover-bg);
-    color: var(--text-color);
+    @apply flex items-center gap-1 py-[5px] px-[14px] border-0 rounded-md
+           bg-transparent text-fg-muted cursor-pointer text-xs whitespace-nowrap
+           shrink-0 transition-colors duration-150
+           hover:bg-hover hover:text-fg;
   }
 
   .tab.active {
-    background: var(--tab-active-bg);
-    color: var(--tab-active-text);
-  }
-
-  .tab-label {
-    font-size: 12px;
+    @apply bg-tab-active text-tab-active-fg;
   }
 </style>

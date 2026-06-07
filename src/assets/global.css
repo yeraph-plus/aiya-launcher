@@ -1,6 +1,30 @@
 @import 'tailwindcss/theme';
 @import 'tailwindcss/utilities';
 
+@theme {
+  --color-background: var(--bg-color);
+  /* Surface design tokens to Tailwind so components can use class utilities
+     (`text-fg`, `bg-accent`, `border-border`, …) instead of arbitrary
+     `var(--…)` expressions. The CSS variables are still defined on `:root`
+     below so legacy `var(--…)` references and runtime overrides
+     (theme.ts → applyAccentColor / applyWindowOpacity) keep working. */
+  --color-fg: var(--text-color);
+  --color-fg-muted: var(--text-secondary);
+  --color-border: var(--border-color);
+  --color-accent: var(--accent-color);
+  --color-accent-hover: var(--accent-hover);
+  --color-danger: var(--danger-color);
+  --color-hover: var(--hover-bg);
+  --color-card-hover: var(--card-hover-bg);
+  --color-tab-active: var(--tab-active-bg);
+  --color-tab-active-fg: var(--tab-active-text);
+  /* Form-control surfaces. Promoted so the redesigned settings controls can
+     share `bg-input-bg` / `border-input-border` without repeating
+     `bg-[var(--input-bg)]` everywhere. */
+  --color-input-bg: var(--input-bg);
+  --color-input-border: var(--input-border);
+}
+
 :root {
   --bg-color: #ffffff;
   --text-color: #1a1a1a;
@@ -17,6 +41,15 @@
   --danger-hover: #c0392b;
   --input-bg: #f9f9f9;
   --input-border: #d0d0d0;
+  --window-glass-bg: rgba(255, 255, 255, 0.72);
+  --window-glass-fallback-bg: #ffffff;
+  --window-glass-highlight: rgba(255, 255, 255, 0.28);
+  --window-glass-blur: 22px;
+  --window-glass-saturate: 1.35;
+  --window-shadow: 0 18px 50px rgba(15, 23, 42, 0.18);
+  --scrollbar-thumb-bg: rgba(102, 102, 102, 0.32);
+  --scrollbar-thumb-hover-bg: rgba(102, 102, 102, 0.52);
+  --window-opacity: 1;
 }
 
 [data-theme='dark'] {
@@ -35,6 +68,12 @@
   --danger-hover: #c0392b;
   --input-bg: #2a2a2a;
   --input-border: #4a4a4a;
+  --window-glass-bg: rgba(24, 24, 27, 0.64);
+  --window-glass-fallback-bg: #1e1e1e;
+  --window-glass-highlight: rgba(255, 255, 255, 0.08);
+  --window-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --scrollbar-thumb-bg: rgba(153, 153, 153, 0.34);
+  --scrollbar-thumb-hover-bg: rgba(153, 153, 153, 0.56);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -54,6 +93,12 @@
     --danger-hover: #c0392b;
     --input-bg: #2a2a2a;
     --input-border: #4a4a4a;
+    --window-glass-bg: rgba(24, 24, 27, 0.64);
+    --window-glass-fallback-bg: #1e1e1e;
+    --window-glass-highlight: rgba(255, 255, 255, 0.08);
+    --window-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    --scrollbar-thumb-bg: rgba(153, 153, 153, 0.34);
+    --scrollbar-thumb-hover-bg: rgba(153, 153, 153, 0.56);
   }
 }
 

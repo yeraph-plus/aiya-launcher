@@ -19,6 +19,15 @@
   "settings_hotkey_label": "Global Hotkey",
   "settings_hotkey_desc": "Keyboard shortcut to show/hide the launcher",
   "settings_hotkey_placeholder": "Alt+Space",
+  "settings_hotkey_enabled_label": "Enable global hotkey",
+
+  "hotkey_status_checking": "Checking…",
+  "hotkey_status_available": "Available",
+  "hotkey_status_occupied": "Already in use by another app",
+  "hotkey_status_invalid": "Invalid shortcut",
+  "hotkey_need_modifier": "Must include at least one modifier (Ctrl/Shift/Alt/Super)",
+  "hotkey_press_combo": "Press shortcut…",
+  "hotkey_click_to_record": "Click to record shortcut",
 
   "settings_startup_label": "Start with Windows",
   "settings_startup_desc": "Automatically launch on system startup",
@@ -31,6 +40,16 @@
 
   "settings_always_on_top_label": "Always on Top",
   "settings_always_on_top_desc": "Keep the launcher window above other windows",
+
+  "settings_auto_hide_label": "Auto Hide on Blur",
+  "settings_auto_hide_desc": "Hide the launcher when it loses focus",
+
+  "settings_window_opacity_label": "Window Opacity",
+  "settings_window_opacity_desc": "Adjust the opacity of the main window content",
+  "settings_accent_color_label": "Accent Color",
+  "settings_accent_color_desc": "Used for active tab, buttons, and focus highlights",
+
+  "btn_reset": "Reset",
 
   "settings_language_label": "Language",
   "settings_language_desc": "Display language of the launcher interface",
@@ -74,12 +93,29 @@
   "field_command_line": "Command Line",
   "field_icon": "Icon",
   "field_system_app": "System App",
+  "field_description": "Description",
+  "placeholder_description": "Optional, shown on hover",
+  "field_elevated": "Run as administrator",
+  "field_elevated_desc": "Triggers a UAC prompt each time the item launches",
+  "field_auto_detected_preview": "Auto-detected",
+  "icon_auto_extracted_help": "Icon is detected automatically from the file",
+  "field_name_auto_help": "Name is detected from the file",
+  "btn_fetch_url_meta": "Fetch site info",
+  "fetch_url_meta_loading": "Fetching…",
+  "fetch_url_meta_failed": "Couldn't fetch site info",
 
   "launch_type_program": "Program (.exe)",
   "launch_type_url": "URL (Website)",
   "launch_type_system_app": "System App",
   "launch_type_shell": "Shell Command",
+  "launch_type_webview": "Webview (Isolated Window)",
   "launch_type_help": "All items in this group will launch using this method.",
+  "launch_type_locked_help": "Launch type can't be changed after a group is created — create a new group if you need a different type.",
+
+  "field_group_enabled": "Enabled",
+  "field_group_enabled_desc": "Disabled groups are hidden from the launcher but remain editable here.",
+  "group_badge_disabled": "Disabled",
+  "item_save_error_title": "Couldn't save item",
 
   "placeholder_group_name": "My Group",
   "placeholder_app_name": "My App",
@@ -89,6 +125,7 @@
   "placeholder_args": "--flag",
   "placeholder_command_line": "npm run dev",
   "placeholder_select": "Select...",
+  "placeholder_webview_url": "http://localhost:2375",
 
   "confirm_delete_group": "Delete group \"{name}\" and all its items?",
   "confirm_delete_item": "Delete \"{name}\"?",
@@ -97,6 +134,7 @@
   "item_type_url": "URL",
   "item_type_system_app": "System App",
   "item_type_shell": "Shell",
+  "item_type_webview": "Webview",
 
   "system_app_calculator": "Calculator",
   "system_app_notepad": "Notepad",
@@ -111,5 +149,20 @@
   "tray_show": "Show",
   "tray_settings": "Settings",
   "tray_quit": "Quit",
-  "settings_window_title": "Settings - Aiya Launcher"
+  "settings_window_title": "Settings - Aiya Launcher",
+
+  "settings_nav_general": "General Settings",
+  "settings_nav_about": "About",
+  "settings_section_groups": "Launcher Groups",
+  "settings_group_properties": "Group Properties",
+  "settings_group_items": "Items",
+  "settings_empty_select_section": "Select a group or section from the sidebar.",
+
+  "about_title": "About",
+  "about_version": "Version {version}",
+  "about_author": "Author",
+  "about_repository": "Repository",
+  "about_unknown": "Unknown",
+  "about_no_repo": "Not specified",
+  "webview_isolation_help": "Opens in an independent WebView window — not your system browser. The page has no access to launcher APIs, and its cookies / storage are isolated per item."
 }

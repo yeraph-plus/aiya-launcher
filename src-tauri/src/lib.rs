@@ -1,6 +1,8 @@
 pub mod commands;
 mod config_manager;
+mod fs;
 mod hotkey;
+mod notification;
 mod tray;
 
 use config_manager::ConfigManager;
@@ -23,17 +25,21 @@ pub fn run() {
                 .build(),
         )
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_fs_pro::init())
+        .plugin(tauri_plugin_cache::init())
         .plugin(tauri_plugin_autostart::init(
             tauri_plugin_autostart::MacosLauncher::LaunchAgent,
             None,
         ))
+        .plugin(tauri_plugin_notification::init())
         .setup(|app| {
             // Initialize config manager
             let config_mgr = ConfigManager::new(&app.handle());
-            let (hotkey_str, locale_str, always_on_top) = {
+            let (hotkey_str, hotkey_enabled, locale_str, always_on_top) = {
                 let config = config_mgr.config.lock().unwrap();
                 (
                     config.settings.hotkey.clone(),
+                    config.settings.hotkey_enabled,
                     config.settings.locale.clone(),
                     config.settings.always_on_top,
                 )
@@ -65,8 +71,10 @@ pub fn run() {
                     .build(),
             )?;
 
-            // Register the saved hotkey
-            hotkey::register_hotkey(&handle, &hotkey_str).ok();
+            // Register the saved hotkey only if enabled and non-empty
+            if hotkey_enabled && !hotkey_str.trim().is_empty() {
+                hotkey::register_hotkey(&handle, &hotkey_str).ok();
+            }
 
             // Create system tray with the persisted locale
             let tray_icon = tray::create_tray(&app.handle(), &locale_str)?;
@@ -151,6 +159,9 @@ pub fn run() {
             commands::run_browser::run_browser,
             commands::run_system_app::run_system_app,
             commands::run_shell::run_shell,
+            commands::run_webview::run_webview,
+            commands::fetch_url_meta::get_icon_data_url,
+            commands::fetch_url_meta::fetch_url_meta,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

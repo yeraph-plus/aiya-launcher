@@ -21,9 +21,12 @@
   });
 </script>
 
-<div class="titlebar" data-tauri-drag-region>
-  <span class="title">{m.app_title()}</span>
-  <div class="titlebar-buttons">
+<div
+  class="flex items-center justify-between h-8 px-[10px] bg-transparent select-none shrink-0"
+  data-tauri-drag-region
+>
+  <span class="text-xs font-semibold text-fg-muted">{m.app_title()}</span>
+  <div class="flex gap-[2px]">
     <button
       class="titlebar-btn"
       class:active={autoHide}
@@ -39,54 +42,25 @@
 </div>
 
 <style>
-  .titlebar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 32px;
-    padding: 0 10px;
-    background: var(--titlebar-bg);
-    border-bottom: 1px solid var(--border-color);
-    user-select: none;
-    flex-shrink: 0;
-  }
+  /* Tailwind v4 requires `@reference` so `@apply` inside scoped Svelte
+     styles can resolve utilities from the project's design system. */
+  @reference '../assets/global.css';
 
-  .title {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-secondary);
-  }
-
-  .titlebar-buttons {
-    display: flex;
-    gap: 2px;
-  }
-
+  /* `@apply` keeps the markup readable while letting hover-state classes
+     (`hover:bg-hover`, `hover:text-fg`) coexist with the variant-specific
+     overrides below (`.active` and `.close-btn:hover`) without forcing the
+     template to repeat the same long utility string twice. */
   .titlebar-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border: none;
-    border-radius: 6px;
-    background: transparent;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: background 0.15s, color 0.15s;
-  }
-
-  .titlebar-btn:hover {
-    background: var(--hover-bg);
-    color: var(--text-color);
+    @apply inline-flex items-center justify-center w-7 h-7 border-0 rounded-md
+           bg-transparent text-fg-muted cursor-pointer transition-colors duration-150
+           hover:bg-hover hover:text-fg;
   }
 
   .titlebar-btn.active {
-    color: var(--accent-color);
+    @apply text-accent;
   }
 
   .close-btn:hover {
-    background: var(--danger-color);
-    color: #ffffff;
+    @apply bg-danger text-white;
   }
 </style>

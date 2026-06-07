@@ -1,14 +1,64 @@
+use std::sync::Mutex;
 use tauri::AppHandle;
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut};
 
+/// Tracks the shortcut we currently have registered with the plugin.
+///
+/// We never call `unregister_all()` — only one hotkey is ever in flight in
+/// this app, and a global wipe would clobber any shortcut another plugin or
+/// future feature happens to register. Knowing the exact previous `Shortcut`
+/// lets us unregister it surgically (and only AFTER the new one registers
+/// successfully, so a parse-or-OS-conflict failure leaves the old one
+/// working instead of dropping the user into "no hotkey").
+static CURRENT_HOTKEY: Mutex<Option<Shortcut>> = Mutex::new(None);
+
 pub fn register_hotkey(app: &AppHandle, hotkey_str: &str) -> Result<(), String> {
+    // Treat an empty string as "nothing to register" — the explicit disable
+    // path goes through `unregister_hotkey` instead. Without this guard,
+    // `parse_hotkey("")` would return `"Unknown key: "` and we'd still try
+    // to swap shortcuts below.
+    if hotkey_str.trim().is_empty() {
+        return Ok(());
+    }
+
+    let new_shortcut = parse_hotkey(hotkey_str)?;
     let gs = app.global_shortcut();
-    // Unregister all existing shortcuts before registering the new one
-    gs.unregister_all().map_err(|e| e.to_string())?;
 
-    let shortcut = parse_hotkey(hotkey_str)?;
-    gs.register(shortcut).map_err(|e| e.to_string())?;
+    // Fast path: caller asked for the shortcut that's already live. Skip the
+    // register/unregister churn (which on some Windows builds briefly leaves
+    // a window where the hotkey isn't bound).
+    {
+        let current = CURRENT_HOTKEY.lock().map_err(|e| e.to_string())?;
+        if current.as_ref() == Some(&new_shortcut) {
+            return Ok(());
+        }
+    }
 
+    // Try the NEW shortcut first. If it fails (bad combo, conflict with
+    // another app, etc.) we propagate the error WITHOUT having touched the
+    // currently-registered one — the user keeps their working hotkey.
+    gs.register(new_shortcut).map_err(|e| e.to_string())?;
+
+    // New one is live — drop the old one (if any) and commit the swap.
+    let mut current = CURRENT_HOTKEY.lock().map_err(|e| e.to_string())?;
+    if let Some(prev) = current.take() {
+        // Best-effort: if unregistering the previous shortcut fails we still
+        // keep the new one as the source of truth. Worst case the OS holds a
+        // stale binding until the plugin tears down at exit.
+        let _ = gs.unregister(prev);
+    }
+    *current = Some(new_shortcut);
+
+    Ok(())
+}
+
+pub fn unregister_hotkey(app: &AppHandle) -> Result<(), String> {
+    let mut current = CURRENT_HOTKEY.lock().map_err(|e| e.to_string())?;
+    if let Some(prev) = current.take() {
+        app.global_shortcut()
+            .unregister(prev)
+            .map_err(|e| e.to_string())?;
+    }
     Ok(())
 }
 

@@ -15,6 +15,8 @@ pub enum ItemType {
     SystemApp,
     #[serde(rename = "Shell", alias = "shell")]
     Shell,
+    #[serde(rename = "Webview", alias = "webview")]
+    Webview,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -27,6 +29,20 @@ pub struct LauncherItem {
     pub args: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
+    /// Optional notes shown as a hover tooltip in the main window. Absent in
+    /// legacy `groups.json` files written before this field existed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    /// When true, launch the target via Windows' UAC elevation. Only honored
+    /// by `run_program` and `run_shell` — `run_browser` / `run_system_app`
+    /// ignore it. Defaults to false for legacy items and is omitted from the
+    /// on-disk JSON when false so the file stays minimal.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub elevated: bool,
+}
+
+fn is_false(v: &bool) -> bool {
+    !*v
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -37,39 +53,74 @@ pub struct Group {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub icon: Option<String>,
     pub item_type: ItemType,
+    /// Whether this group appears in the main launcher window. Disabled
+    /// groups remain editable in the settings UI but are filtered out of
+    /// the TabBar. Defaults to true so legacy `groups.json` files (written
+    /// before this field existed) load as enabled.
+    #[serde(default = "default_enabled_true")]
+    pub enabled: bool,
     #[serde(default)]
     pub items: Vec<LauncherItem>,
+}
+
+fn default_enabled_true() -> bool {
+    true
 }
 
 fn default_locale() -> String {
     "en".to_string()
 }
 
+fn default_window_opacity() -> f64 {
+    1.0
+}
+
+fn default_accent_color() -> String {
+    "#4a90d9".to_string()
+}
+
+fn default_hotkey_enabled() -> bool {
+    true
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AppSettings {
     pub hotkey: String,
+    /// Whether the global hotkey is registered with the OS. When false, the
+    /// `hotkey` string is preserved (so the user can toggle back on without
+    /// re-recording) but no shortcut is registered.
+    #[serde(default = "default_hotkey_enabled")]
+    pub hotkey_enabled: bool,
     pub autostart: bool,
     pub always_on_top: bool,
     pub auto_hide: bool,
     pub theme: String,
-    pub window_width: f64,
-    pub window_height: f64,
     #[serde(default = "default_locale")]
     pub locale: String,
+    /// Main-window opacity (0.3 – 1.0). Applied to rendered content; the OS
+    /// window itself stays transparent so rounded corners / drop shadow keep
+    /// working.
+    #[serde(default = "default_window_opacity")]
+    pub window_opacity: f64,
+    /// Accent / primary color used for tab highlight, buttons, focus rings.
+    /// Stored as a `#rrggbb` hex string.
+    #[serde(default = "default_accent_color")]
+    pub accent_color: String,
 }
 
 impl Default for AppSettings {
     fn default() -> Self {
         Self {
-            hotkey: "Alt+Space".to_string(),
+            hotkey: "Alt+A".to_string(),
+            hotkey_enabled: true,
             autostart: false,
             always_on_top: false,
             auto_hide: true,
             theme: "system".to_string(),
-            window_width: 480.0,
-            window_height: 520.0,
             locale: default_locale(),
+            window_opacity: default_window_opacity(),
+            accent_color: default_accent_color(),
         }
     }
 }
@@ -105,6 +156,7 @@ fn default_groups() -> Vec<Group> {
         name: "General".to_string(),
         icon: None,
         item_type: ItemType::Program,
+        enabled: true,
         items: vec![],
     }]
 }

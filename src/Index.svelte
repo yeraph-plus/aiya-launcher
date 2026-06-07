@@ -5,7 +5,7 @@
   import MainView from './views/MainView.svelte';
   import Settings from './views/Settings.svelte';
   import { applyLocale } from './lib/i18n';
-  import { applyTheme } from './lib/theme';
+  import { applyTheme, applyAccentColor, applyWindowOpacity } from './lib/theme';
   import { m } from './paraglide/messages';
 
   let config: AppConfig | null = $state(null);
@@ -20,9 +20,12 @@
     try {
       const loaded = await invoke<AppConfig>('get_config');
       // Apply persisted locale and theme BEFORE first child mount so there's
-      // no English flash and no light-mode flash.
+      // no English flash and no light-mode flash. Same goes for accent color
+      // and window opacity — apply them up-front to avoid a visible repaint.
       applyLocale(loaded.settings.locale);
       applyTheme(loaded.settings.theme);
+      applyAccentColor(loaded.settings.accentColor);
+      applyWindowOpacity(loaded.settings.windowOpacity);
       config = loaded;
     } catch (err) {
       console.error('Failed to load config:', err);
@@ -42,6 +45,12 @@
     // Same for theme — re-apply if it changed out-of-band.
     if (newConfig.settings.theme !== config?.settings.theme) {
       applyTheme(newConfig.settings.theme);
+    }
+    if (newConfig.settings.accentColor !== config?.settings.accentColor) {
+      applyAccentColor(newConfig.settings.accentColor);
+    }
+    if (newConfig.settings.windowOpacity !== config?.settings.windowOpacity) {
+      applyWindowOpacity(newConfig.settings.windowOpacity);
     }
     config = newConfig;
   }

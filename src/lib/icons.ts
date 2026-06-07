@@ -47,16 +47,18 @@ import {
   Palette,
   Rocket,
   Package,
-  type ComponentType,
+  AppWindow,
+  Calculator,
+  type LucideIcon,
 } from '@lucide/svelte';
 
 export interface IconEntry {
   key: string;
   label: string;
-  component: ComponentType;
+  component: LucideIcon;
 }
 
-export const ICON_MAP: Record<string, ComponentType> = {
+export const ICON_MAP: Record<string, LucideIcon> = {
   folder: Folder,
   code: Code,
   terminal: Terminal,
@@ -103,6 +105,11 @@ export const ICON_MAP: Record<string, ComponentType> = {
   palette: Palette,
   rocket: Rocket,
   package: Package,
+  // Per-type fallbacks rendered by LauncherGrid when an item's stored icon
+  // is empty: programs that failed icon extraction, URLs without a favicon.
+  'app-window': AppWindow,
+  // Used by the SystemApp launcher mapping for the Windows Calculator.
+  calculator: Calculator,
 };
 
 // Flat list for the icon picker grid

@@ -19,6 +19,15 @@
   "settings_hotkey_label": "全局快捷键",
   "settings_hotkey_desc": "显示/隐藏启动器的键盘快捷键",
   "settings_hotkey_placeholder": "Alt+Space",
+  "settings_hotkey_enabled_label": "启用全局快捷键",
+
+  "hotkey_status_checking": "检测中…",
+  "hotkey_status_available": "可用",
+  "hotkey_status_occupied": "已被其他程序占用",
+  "hotkey_status_invalid": "快捷键无效",
+  "hotkey_need_modifier": "至少需要包含一个修饰键（Ctrl/Shift/Alt/Super）",
+  "hotkey_press_combo": "请按下快捷键…",
+  "hotkey_click_to_record": "点击录制快捷键",
 
   "settings_startup_label": "开机自启",
   "settings_startup_desc": "系统启动时自动运行",
@@ -31,6 +40,16 @@
 
   "settings_always_on_top_label": "窗口置顶",
   "settings_always_on_top_desc": "保持启动器窗口在其他窗口之上",
+
+  "settings_auto_hide_label": "失焦自动隐藏",
+  "settings_auto_hide_desc": "启动器失去焦点时自动隐藏窗口",
+
+  "settings_window_opacity_label": "窗口透明度",
+  "settings_window_opacity_desc": "调整主窗口内容的不透明度",
+  "settings_accent_color_label": "主题强调色",
+  "settings_accent_color_desc": "用于选中标签、按钮及焦点高亮的颜色",
+
+  "btn_reset": "重置",
 
   "settings_language_label": "语言",
   "settings_language_desc": "启动器界面的显示语言",
@@ -74,12 +93,29 @@
   "field_command_line": "命令行",
   "field_icon": "图标",
   "field_system_app": "系统应用",
+  "field_description": "描述",
+  "placeholder_description": "可选，鼠标悬停时显示",
+  "field_elevated": "以管理员身份运行",
+  "field_elevated_desc": "每次启动时会弹出 UAC 确认",
+  "field_auto_detected_preview": "自动识别",
+  "icon_auto_extracted_help": "图标自动从文件中提取",
+  "field_name_auto_help": "名称自动从文件中获取",
+  "btn_fetch_url_meta": "获取站点信息",
+  "fetch_url_meta_loading": "获取中…",
+  "fetch_url_meta_failed": "无法获取站点信息",
 
   "launch_type_program": "程序（.exe）",
   "launch_type_url": "网址（网站）",
   "launch_type_system_app": "系统应用",
   "launch_type_shell": "Shell 命令",
+  "launch_type_webview": "Webview（独立窗口）",
   "launch_type_help": "此分组中的所有项目都将使用此方式启动。",
+  "launch_type_locked_help": "分组创建后无法更改启动类型 — 如需其他类型请新建分组。",
+
+  "field_group_enabled": "已启用",
+  "field_group_enabled_desc": "禁用的分组将从主窗口中隐藏，但仍可在此处编辑。",
+  "group_badge_disabled": "已禁用",
+  "item_save_error_title": "无法保存项目",
 
   "placeholder_group_name": "我的分组",
   "placeholder_app_name": "我的应用",
@@ -89,6 +125,7 @@
   "placeholder_args": "--flag",
   "placeholder_command_line": "npm run dev",
   "placeholder_select": "请选择...",
+  "placeholder_webview_url": "http://localhost:2375",
 
   "confirm_delete_group": "确定删除分组\"{name}\"及其所有项目吗？",
   "confirm_delete_item": "确定删除\"{name}\"吗？",
@@ -97,6 +134,7 @@
   "item_type_url": "网址",
   "item_type_system_app": "系统应用",
   "item_type_shell": "Shell",
+  "item_type_webview": "Webview",
 
   "system_app_calculator": "计算器",
   "system_app_notepad": "记事本",
@@ -111,5 +149,20 @@
   "tray_show": "显示",
   "tray_settings": "设置",
   "tray_quit": "退出",
-  "settings_window_title": "设置 - Aiya 启动器"
+  "settings_window_title": "设置 - Aiya 启动器",
+
+  "settings_nav_general": "常规设置",
+  "settings_nav_about": "关于",
+  "settings_section_groups": "启动项分组",
+  "settings_group_properties": "分组属性",
+  "settings_group_items": "项目列表",
+  "settings_empty_select_section": "请从左侧选择一个分组或栏目。",
+
+  "about_title": "关于",
+  "about_version": "版本 {version}",
+  "about_author": "作者",
+  "about_repository": "项目仓库",
+  "about_unknown": "未知",
+  "about_no_repo": "未填写",
+  "webview_isolation_help": "在独立的 WebView 窗口中打开 — 不会调用系统浏览器。页面无法访问启动器 API，且每个项目的 Cookie 与存储都相互隔离。"
 }
