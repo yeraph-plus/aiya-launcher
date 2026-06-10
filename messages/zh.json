@@ -158,16 +158,17 @@
   "settings_group_items": "项目列表",
   "settings_empty_select_section": "请从左侧选择一个分组或栏目。",
 
-  "about_title": "关于",
-  "about_version": "版本 {version}",
-  "about_author": "作者",
-  "about_repository": "项目仓库",
-  "about_unknown": "未知",
-  "about_no_repo": "未填写",
   "webview_isolation_help": "在独立的 WebView 窗口中打开 — 不会调用系统浏览器。页面无法访问启动器 API，且每个项目的 Cookie 与存储都相互隔离。",
 
   "launch_type_explore": "浏览（文件 / 文件夹）",
   "item_type_explore": "打开文件",
   "field_explore_path": "文件或文件夹路径",
-  "placeholder_explore_path": "C:\\Users\\...\\document.pdf 或 C:\\MyFolder"
+  "placeholder_explore_path": "C:\\Users\\...\\document.pdf 或 C:\\MyFolder",
+
+  "about_title": "关于",
+  "about_version": "版本 {version}",
+  "about_author": "作者",
+  "about_repository": "项目仓库",
+  "about_sponsor_support": "赞助支持",
+  "about_sponsor_scan_qr": "支持创作，用爱发电。"
 }

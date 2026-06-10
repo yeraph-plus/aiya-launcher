@@ -1,0 +1,98 @@
+name: Build Windows Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+  NODE_VERSION: "22"
+  APP_EXE: "aiya-launcher.exe"
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build Windows bundles
+        run: npm run tauri build -- --bundles nsis,msi
+
+      - name: Create portable package
+        id: portable
+        shell: pwsh
+        run: |
+          $portableDir = Join-Path (Resolve-Path "src-tauri/target/release/bundle") "portable"
+          New-Item -ItemType Directory -Force -Path $portableDir | Out-Null
+
+          $exePath = (Resolve-Path "src-tauri/target/release/${{ env.APP_EXE }}").Path
+          if ("${{ github.ref_type }}" -eq "tag") {
+            $suffix = "${{ github.ref_name }}"
+          } else {
+            $suffix = "manual-${{ github.run_number }}"
+          }
+
+          $portablePath = Join-Path $portableDir "Aiya-Launcher-$suffix-windows-portable.zip"
+          if (Test-Path $portablePath) {
+            Remove-Item $portablePath -Force
+          }
+
+          Compress-Archive -Path $exePath -DestinationPath $portablePath
+          "path=$portablePath" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Collect bundle paths
+        id: bundles
+        shell: pwsh
+        run: |
+          $bundleRoot = (Resolve-Path "src-tauri/target/release/bundle").Path
+          $msi = Get-ChildItem -Path (Join-Path $bundleRoot "msi") -Recurse -File -Filter *.msi | Select-Object -First 1
+          $nsis = Get-ChildItem -Path (Join-Path $bundleRoot "nsis") -Recurse -File -Filter *.exe | Select-Object -First 1
+
+          if (-not $msi) {
+            throw "MSI installer was not generated."
+          }
+
+          if (-not $nsis) {
+            throw "NSIS installer was not generated."
+          }
+
+          "msi=$($msi.FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          "nsis=$($nsis.FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-release-bundles
+          path: |
+            ${{ steps.bundles.outputs.msi }}
+            ${{ steps.bundles.outputs.nsis }}
+            ${{ steps.portable.outputs.path }}
+
+      - name: Publish release assets
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            ${{ steps.bundles.outputs.msi }}
+            ${{ steps.bundles.outputs.nsis }}
+            ${{ steps.portable.outputs.path }}

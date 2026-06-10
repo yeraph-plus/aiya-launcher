@@ -164,6 +164,9 @@
   "about_repository": "Repository",
   "about_unknown": "Unknown",
   "about_no_repo": "Not specified",
+  "about_sponsor_support": "Support the project",
+  "about_sponsor_scan_qr": "Scan the Afdian QR code below to support the project.",
+  "about_sponsor_qr_alt": "Afdian support QR code",
   "webview_isolation_help": "Opens in an independent WebView window — not your system browser. The page has no access to launcher APIs, and its cookies / storage are isolated per item.",
 
   "launch_type_explore": "Explore (File / Folder)",
