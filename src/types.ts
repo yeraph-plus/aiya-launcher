@@ -1,4 +1,4 @@
-export type ItemType = 'Program' | 'Url' | 'SystemApp' | 'Shell' | 'Webview';
+export type ItemType = 'Program' | 'Url' | 'SystemApp' | 'Shell' | 'Webview' | 'Explore';
 
 export interface LauncherItem {
   id: string;
@@ -46,3 +46,5 @@ export interface AppConfig {
   settings: AppSettings;
   groups: Group[];
 }
+
+export type HotkeyStatus = 'idle' | 'checking' | 'available' | 'occupied' | 'invalid';

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { AppSettings } from '../../types';
+  import type { AppSettings, HotkeyStatus } from '../../types';
   import { m } from '../../paraglide/messages';
   import { locale } from '../../lib/i18n';
   import SettingRow from './controls/SettingRow.svelte';
@@ -18,8 +18,6 @@
    * (`setAutostart`, `setAlwaysOnTop`, etc.) so this component stays purely
    * presentational — no Tauri imports here, no direct backend calls.
    */
-  type HotkeyStatus = 'idle' | 'checking' | 'available' | 'occupied' | 'invalid';
-
   interface Props {
     settings: AppSettings;
     onHotkeyCommit: (next: string, status: HotkeyStatus) => void;

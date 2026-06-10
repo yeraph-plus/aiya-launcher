@@ -1,9 +1,9 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { invoke } from '@tauri-apps/api/core';
+  import { getConfig } from './lib/api';
   import type { AppConfig } from './types';
   import MainView from './views/MainView.svelte';
-  import Settings from './views/Settings.svelte';
+  import SettingsView from './views/SettingsView.svelte';
   import { applyLocale } from './lib/i18n';
   import { applyTheme, applyAccentColor, applyWindowOpacity } from './lib/theme';
   import { m } from './paraglide/messages';
@@ -18,9 +18,8 @@
     }
 
     try {
-      const loaded = await invoke<AppConfig>('get_config');
+      const loaded = await getConfig();
       // Apply persisted locale and theme BEFORE first child mount so there's
-      // no English flash and no light-mode flash. Same goes for accent color
       // and window opacity — apply them up-front to avoid a visible repaint.
       applyLocale(loaded.settings.locale);
       applyTheme(loaded.settings.theme);
@@ -58,7 +57,7 @@
 
 {#if config}
   {#if currentView === 'settings'}
-    <Settings config={config} onNavigate={onNavigate} onConfigChanged={onConfigChanged} />
+    <SettingsView config={config} onNavigate={onNavigate} onConfigChanged={onConfigChanged} />
   {:else}
     <MainView config={config} onNavigate={onNavigate} onConfigChanged={onConfigChanged} />
   {/if}

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { EyeOff, X } from '@lucide/svelte';
-  import { m } from '../paraglide/messages';
-  import { locale } from '../lib/i18n';
+  import { EyeOff, Eye, X } from "@lucide/svelte";
+  import { m } from "../../paraglide/messages";
+  import { locale } from "../../lib/i18n";
 
   interface Props {
     autoHide: boolean;
@@ -9,11 +9,7 @@
     onClose: () => void;
   }
 
-  let {
-    autoHide,
-    onToggleAutoHide,
-    onClose,
-  }: Props = $props();
+  let { autoHide, onToggleAutoHide, onClose }: Props = $props();
 
   // Subscribe so message functions re-evaluate when the locale changes.
   $effect(() => {
@@ -31,25 +27,29 @@
       class="titlebar-btn"
       class:active={autoHide}
       onclick={onToggleAutoHide}
-      title={autoHide ? m.tooltip_disable_auto_hide() : m.tooltip_enable_auto_hide()}
+      title={autoHide
+        ? m.tooltip_disable_auto_hide()
+        : m.tooltip_enable_auto_hide()}
     >
-      <EyeOff size={14} />
+      {#if autoHide}
+        <Eye size={14} />
+      {:else}
+        <EyeOff size={14} />
+      {/if}
     </button>
-    <button class="titlebar-btn close-btn" onclick={onClose} title={m.tooltip_close()}>
+    <button
+      class="titlebar-btn close-btn"
+      onclick={onClose}
+      title={m.tooltip_close()}
+    >
       <X size={14} />
     </button>
   </div>
 </div>
 
 <style>
-  /* Tailwind v4 requires `@reference` so `@apply` inside scoped Svelte
-     styles can resolve utilities from the project's design system. */
-  @reference '../assets/global.css';
+  @reference '../../assets/global.css';
 
-  /* `@apply` keeps the markup readable while letting hover-state classes
-     (`hover:bg-hover`, `hover:text-fg`) coexist with the variant-specific
-     overrides below (`.active` and `.close-btn:hover`) without forcing the
-     template to repeat the same long utility string twice. */
   .titlebar-btn {
     @apply inline-flex items-center justify-center w-7 h-7 border-0 rounded-md
            bg-transparent text-fg-muted cursor-pointer transition-colors duration-150

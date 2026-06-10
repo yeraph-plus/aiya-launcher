@@ -27,6 +27,7 @@
     "autostart:allow-disable",
     "autostart:allow-is-enabled",
     "fs-pro:default",
+    "notification:default",
     "cache:default"
   ]
 }

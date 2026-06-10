@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { invoke } from '@tauri-apps/api/core';
+  import { isHotkeyOccupied } from '../../../lib/api';
   import { Keyboard } from '@lucide/svelte';
   import { m } from '../../../paraglide/messages';
   import { locale } from '../../../lib/i18n';
@@ -26,7 +26,7 @@
    * Uses `e.code` (not `e.key`) so shift-modified keys stay unambiguous
    * (`Shift+/` is `Slash`, not `?`).
    */
-  type HotkeyStatus = 'idle' | 'checking' | 'available' | 'occupied' | 'invalid';
+  import type { HotkeyStatus } from '../../../types';
 
   interface Props {
     /** Current persisted value (e.g. "Alt+Space"). Preserved across enable
@@ -101,7 +101,7 @@
     const seq = ++probeSeq;
     probeTimer = setTimeout(async () => {
       try {
-        const occupied = await invoke<boolean>('is_hotkey_occupied', { hotkey });
+        const occupied = await isHotkeyOccupied(hotkey);
         if (seq !== probeSeq) return;
         setStatus(occupied ? 'occupied' : 'available');
       } catch (err) {

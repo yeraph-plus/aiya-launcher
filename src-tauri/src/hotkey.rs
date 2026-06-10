@@ -28,7 +28,9 @@ pub fn register_hotkey(app: &AppHandle, hotkey_str: &str) -> Result<(), String> 
     // register/unregister churn (which on some Windows builds briefly leaves
     // a window where the hotkey isn't bound).
     {
-        let current = CURRENT_HOTKEY.lock().map_err(|e| e.to_string())?;
+        let current = CURRENT_HOTKEY
+            .lock()
+            .unwrap_or_else(|poison| poison.into_inner());
         if current.as_ref() == Some(&new_shortcut) {
             return Ok(());
         }
@@ -40,7 +42,9 @@ pub fn register_hotkey(app: &AppHandle, hotkey_str: &str) -> Result<(), String> 
     gs.register(new_shortcut).map_err(|e| e.to_string())?;
 
     // New one is live — drop the old one (if any) and commit the swap.
-    let mut current = CURRENT_HOTKEY.lock().map_err(|e| e.to_string())?;
+    let mut current = CURRENT_HOTKEY
+        .lock()
+        .unwrap_or_else(|poison| poison.into_inner());
     if let Some(prev) = current.take() {
         // Best-effort: if unregistering the previous shortcut fails we still
         // keep the new one as the source of truth. Worst case the OS holds a
@@ -53,7 +57,9 @@ pub fn register_hotkey(app: &AppHandle, hotkey_str: &str) -> Result<(), String> 
 }
 
 pub fn unregister_hotkey(app: &AppHandle) -> Result<(), String> {
-    let mut current = CURRENT_HOTKEY.lock().map_err(|e| e.to_string())?;
+    let mut current = CURRENT_HOTKEY
+        .lock()
+        .unwrap_or_else(|poison| poison.into_inner());
     if let Some(prev) = current.take() {
         app.global_shortcut()
             .unregister(prev)

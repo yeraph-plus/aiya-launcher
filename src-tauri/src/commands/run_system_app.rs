@@ -32,13 +32,13 @@ pub fn run_system_app(app_key: String) -> Result<String, String> {
     validate_system_app(&app_key)?;
 
     let (command, use_gui_detach_flags) = match app_key.as_str() {
-        "calculator" => ("calc.exe", true),
-        "notepad" => ("notepad.exe", true),
-        "screenshot" => ("snippingtool.exe", true),
-        "cmd" => ("cmd.exe", false),
         "explorer" => ("explorer.exe", true),
-        "taskmgr" => ("taskmgr.exe", true),
+        "notepad" => ("notepad.exe", true),
+        "calculator" => ("calc.exe", true),
+        "cmd" => ("cmd.exe", false),
         "powershell" => ("powershell.exe", false),
+        "screenshot" => ("snippingtool.exe", true),
+        "taskmgr" => ("taskmgr.exe", true),
         "control_panel" => ("control.exe", true),
         "paint" => ("mspaint.exe", true),
         // Unreachable in practice — validate_system_app would have rejected

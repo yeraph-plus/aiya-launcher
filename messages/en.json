@@ -1,6 +1,6 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
-  "app_title": "Aiya Launcher",
+  "app_title": "AIYA LAUNCHER",
   "loading": "Loading...",
   "tooltip_disable_auto_hide": "Disable Auto Hide",
   "tooltip_enable_auto_hide": "Enable Auto Hide",
@@ -153,7 +153,7 @@
 
   "settings_nav_general": "General Settings",
   "settings_nav_about": "About",
-  "settings_section_groups": "Launcher Groups",
+  "settings_section_groups": "Launcher Settings",
   "settings_group_properties": "Group Properties",
   "settings_group_items": "Items",
   "settings_empty_select_section": "Select a group or section from the sidebar.",
@@ -164,5 +164,10 @@
   "about_repository": "Repository",
   "about_unknown": "Unknown",
   "about_no_repo": "Not specified",
-  "webview_isolation_help": "Opens in an independent WebView window — not your system browser. The page has no access to launcher APIs, and its cookies / storage are isolated per item."
+  "webview_isolation_help": "Opens in an independent WebView window — not your system browser. The page has no access to launcher APIs, and its cookies / storage are isolated per item.",
+
+  "launch_type_explore": "Explore (File / Folder)",
+  "item_type_explore": "Explore",
+  "field_explore_path": "File or Folder Path",
+  "placeholder_explore_path": "C:\\Users\\...\\document.pdf or C:\\MyFolder"
 }

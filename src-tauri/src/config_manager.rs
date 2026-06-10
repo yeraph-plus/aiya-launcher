@@ -17,6 +17,8 @@ pub enum ItemType {
     Shell,
     #[serde(rename = "Webview", alias = "webview")]
     Webview,
+    #[serde(rename = "Explore", alias = "explore")]
+    Explore,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -199,6 +201,8 @@ fn read_json_file<T: DeserializeOwned>(path: &Path) -> Option<T> {
 
 fn read_json_with_backup<T: DeserializeOwned>(path: &Path) -> LoadedJson<T> {
     if let Some(value) = read_json_file(path) {
+        // Clean up any stale recovery marker from a previous dual-rename failure.
+        let _ = fs::remove_file(temp_path(path).with_extension("recovery-needed"));
         return LoadedJson {
             value: Some(value),
             needs_repair: false,
@@ -215,6 +219,8 @@ fn read_json_with_backup<T: DeserializeOwned>(path: &Path) -> LoadedJson<T> {
 
     let temp = temp_path(path);
     if let Some(value) = read_json_file(&temp) {
+        // Data was recovered from .tmp — clean up the recovery marker.
+        let _ = fs::remove_file(temp.with_extension("recovery-needed"));
         return LoadedJson {
             value: Some(value),
             needs_repair: true,
@@ -231,8 +237,14 @@ fn write_json_with_backup<T: Serialize>(path: &Path, value: &T) -> Result<(), St
     let json = serde_json::to_string_pretty(value).map_err(|e| e.to_string())?;
     let temp = temp_path(path);
     let backup = backup_path(path);
+    let recovery_marker = temp.with_extension("recovery-needed");
 
-    let _ = fs::remove_file(&temp);
+    // If a previous write left a recovery marker, keep the .tmp around so
+    // read_json_with_backup can still find it on next start.  Otherwise clean
+    // up any stale .tmp from a prior successful write.
+    if !recovery_marker.exists() {
+        let _ = fs::remove_file(&temp);
+    }
 
     {
         let mut file = File::create(&temp).map_err(|e| e.to_string())?;
@@ -246,8 +258,21 @@ fn write_json_with_backup<T: Serialize>(path: &Path, value: &T) -> Result<(), St
     }
 
     if let Err(err) = fs::rename(&temp, path) {
+        // Try to restore the backup so the user isn't left without a config
+        // file.  If this ALSO fails, we keep the .tmp around (skip cleanup at
+        // the top of the next write) so the latest data isn't lost.
         if backup.exists() && !path.exists() {
-            let _ = fs::rename(&backup, path);
+            if let Err(restore_err) = fs::rename(&backup, path) {
+                // Both rename attempts failed — leave .tmp on disk so it can be
+                // recovered by read_json_with_backup on next start.  Don't
+                // remove it at the top of the next write.
+                let _ = File::create(temp_path(path).with_extension("recovery-needed"));
+                return Err(format!(
+                    "Failed to write config (rename: {}), restore also failed ({}).  \
+                     Data preserved in .tmp — will attempt recovery on next start.",
+                    err, restore_err,
+                ));
+            }
         }
         return Err(err.to_string());
     }
@@ -302,7 +327,10 @@ impl ConfigManager {
     }
 
     pub fn save_settings(&self) -> Result<(), String> {
-        let config = self.config.lock().map_err(|e| e.to_string())?;
+        let config = self
+            .config
+            .lock()
+            .unwrap_or_else(|poison| poison.into_inner());
         let settings = SettingsFile {
             settings: config.settings.clone(),
         };
@@ -310,7 +338,10 @@ impl ConfigManager {
     }
 
     pub fn save_groups(&self) -> Result<(), String> {
-        let config = self.config.lock().map_err(|e| e.to_string())?;
+        let config = self
+            .config
+            .lock()
+            .unwrap_or_else(|poison| poison.into_inner());
         let groups = GroupsFile {
             groups: config.groups.clone(),
         };

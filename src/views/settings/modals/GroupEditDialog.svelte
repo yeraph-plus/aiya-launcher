@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Dialog } from 'bits-ui';
-  import { invoke } from '@tauri-apps/api/core';
+  import { addGroup, getConfig, updateGroup } from '../../../lib/api';
   import { Check, X } from '@lucide/svelte';
   import type { AppConfig, Group, ItemType } from '../../../types';
   import { m } from '../../../paraglide/messages';
@@ -66,11 +66,11 @@
     };
     try {
       if (isNew) {
-        await invoke('add_group', { group: payload });
+        await addGroup(payload);
       } else {
-        await invoke('update_group', { group: payload });
+        await updateGroup(payload);
       }
-      const updated = await invoke<AppConfig>('get_config');
+      const updated = await getConfig();
       onSaved(updated, payload);
       onOpenChange(false);
     } catch (err) {
@@ -134,6 +134,7 @@
             <option value="SystemApp">{m.launch_type_system_app()}</option>
             <option value="Shell">{m.launch_type_shell()}</option>
             <option value="Webview">{m.launch_type_webview()}</option>
+            <option value="Explore">{m.launch_type_explore()}</option>
           </select>
           <span class="mt-1 block text-[11px] text-fg-muted">
             {isNew ? m.launch_type_help() : m.launch_type_locked_help()}

@@ -1,11 +1,19 @@
 <script lang="ts">
-  import { invoke } from '@tauri-apps/api/core';
-  import { getCurrentWindow } from '@tauri-apps/api/window';
-  import { ScrollArea } from 'bits-ui';
-  import type { LauncherItem, ItemType } from '../types';
-  import Icon from './Icon.svelte';
-  import { m } from '../paraglide/messages';
-  import { locale } from '../lib/i18n';
+  import {
+    getIconDataUrl,
+    runBrowser,
+    runExplore,
+    runProgram,
+    runShell,
+    runSystemApp,
+    runWebview,
+  } from "../../lib/api";
+  import { getCurrentWindow } from "@tauri-apps/api/window";
+  import { ScrollArea } from "bits-ui";
+  import type { LauncherItem, ItemType } from "../../types";
+  import Icon from "../../components/Icon.svelte";
+  import { m } from "../../paraglide/messages";
+  import { locale } from "../../lib/i18n";
 
   interface Props {
     items: LauncherItem[];
@@ -27,12 +35,12 @@
   const lazyAttempted = new Set<string>();
 
   $effect(() => {
-    if (groupType !== 'Program') return;
+    if (groupType !== "Program") return;
     for (const it of items) {
       if (it.icon || !it.path.trim()) continue;
       if (lazyAttempted.has(it.id)) continue;
       lazyAttempted.add(it.id);
-      invoke<string>('get_icon_data_url', { source: it.path })
+      getIconDataUrl(it.path)
         .then((url) => {
           lazyIcons[it.id] = url;
         })
@@ -46,37 +54,32 @@
   async function launchItem(item: LauncherItem) {
     try {
       switch (groupType) {
-        case 'Program':
-          await invoke('run_program', {
-            path: item.path,
-            args: item.args || null,
-            elevated: item.elevated ?? false,
-          });
+        case "Program":
+          await runProgram(
+            item.path,
+            item.args || null,
+            item.elevated ?? false,
+          );
           break;
-        case 'Url':
-          await invoke('run_browser', { url: item.path });
+        case "Url":
+          await runBrowser(item.path);
           break;
-        case 'SystemApp':
-          await invoke('run_system_app', { appKey: item.path });
+        case "SystemApp":
+          await runSystemApp(item.path);
           break;
-        case 'Shell':
-          await invoke('run_shell', {
-            startupDir: item.path,
-            commandLine: item.args || '',
-            elevated: item.elevated ?? false,
-          });
+        case "Shell":
+          await runShell(item.path, item.args || "", item.elevated ?? false);
           break;
-        case 'Webview':
-          await invoke('run_webview', {
-            id: item.id,
-            url: item.path,
-            title: item.name,
-          });
+        case "Webview":
+          await runWebview(item.id, item.path, item.name);
+          break;
+        case "Explore":
+          await runExplore(item.path);
           break;
       }
       await getCurrentWindow().hide();
     } catch (err) {
-      console.error('Launch failed:', err);
+      console.error("Launch failed:", err);
     }
   }
 
@@ -86,47 +89,55 @@
   }
 </script>
 
-<ScrollArea.Root class="launcher-scroll-area" type="auto" scrollHideDelay={300}>
-  <ScrollArea.Viewport class="launcher-scroll-viewport">
-    <div class="launcher-grid">
-      {#each items as item (item.id)}
-        <button
-          class="item-card"
-          onclick={() => launchItem(item)}
-          title={item.description?.trim() || item.name}
-        >
-          <div class="item-icon">
-            {#if effectiveIcon(item)}
-              <Icon icon={effectiveIcon(item)} size={36} />
-            {:else if groupType === 'Program'}
-              <Icon icon="app-window" size={36} />
-            {:else if groupType === 'Url'}
-              <Icon icon="globe" size={36} />
-            {:else if groupType === 'Webview'}
-              <Icon icon="app-window" size={36} />
-            {:else}
-              <div class="placeholder-icon">
-                {item.name.charAt(0).toUpperCase()}
-              </div>
-            {/if}
+<div class="flex-1 min-h-0 min-w-0">
+  <ScrollArea.Root
+    class="launcher-scroll-area"
+    type="auto"
+    scrollHideDelay={300}
+  >
+    <ScrollArea.Viewport class="launcher-scroll-viewport">
+      <div class="launcher-grid">
+        {#each items as item (item.id)}
+          <button
+            class="item-card"
+            onclick={() => launchItem(item)}
+            title={item.description?.trim() || item.name}
+          >
+            <div class="item-icon">
+              {#if effectiveIcon(item)}
+                <Icon icon={effectiveIcon(item)} size={36} />
+              {:else if groupType === "Program"}
+                <Icon icon="app-window" size={36} />
+              {:else if groupType === "Url"}
+                <Icon icon="globe" size={36} />
+              {:else if groupType === "Webview"}
+                <Icon icon="app-window" size={36} />
+              {:else if groupType === "Explore"}
+                <Icon icon="folder-open" size={36} />
+              {:else}
+                <div class="placeholder-icon">
+                  {item.name.charAt(0).toUpperCase()}
+                </div>
+              {/if}
+            </div>
+            <span class="item-name">{item.name}</span>
+          </button>
+        {/each}
+
+        {#if items.length === 0}
+          <div class="empty-hint">
+            <p>{m.launcher_empty_no_items()}</p>
+            <p>{m.launcher_empty_open_settings()}</p>
           </div>
-          <span class="item-name">{item.name}</span>
-        </button>
-      {/each}
+        {/if}
+      </div>
+    </ScrollArea.Viewport>
 
-      {#if items.length === 0}
-        <div class="empty-hint">
-          <p>{m.launcher_empty_no_items()}</p>
-          <p>{m.launcher_empty_open_settings()}</p>
-        </div>
-      {/if}
-    </div>
-  </ScrollArea.Viewport>
-
-  <ScrollArea.Scrollbar orientation="vertical" class="scrollbar">
-    <ScrollArea.Thumb class="scrollbar-thumb" />
-  </ScrollArea.Scrollbar>
-</ScrollArea.Root>
+    <ScrollArea.Scrollbar orientation="vertical" class="scrollbar">
+      <ScrollArea.Thumb class="scrollbar-thumb" />
+    </ScrollArea.Scrollbar>
+  </ScrollArea.Root>
+</div>
 
 <style>
   :global(.launcher-scroll-area) {
@@ -142,11 +153,6 @@
     overflow-x: hidden !important;
   }
 
-  /* Phone-home-screen layout: each item is a fixed-width tile (icon on top,
-     label below). Flex-wrap keeps them packed to the start, so under-filled
-     rows are left-aligned instead of being stretched apart by `justify:
-     space-between` or grid's `1fr`. The container is responsive purely
-     because flex-wrap re-flows as the window width changes. */
   .launcher-grid {
     --tile-width: 72px;
     display: flex;
@@ -172,7 +178,9 @@
     background: transparent;
     border-radius: 12px;
     cursor: pointer;
-    transition: background 0.15s, transform 0.15s;
+    transition:
+      background 0.15s,
+      transform 0.15s;
     text-align: center;
     color: var(--text-color);
   }
@@ -217,11 +225,6 @@
     border-radius: 12px;
   }
 
-  /* Label tucks under the icon. Two-line clamp keeps long names readable
-     without expanding tile height past the wrap-friendly grid baseline.
-     `color: inherit` lets the parent `.item-card` (and therefore the theme)
-     drive the foreground — text follows light/dark just like the rest of
-     the UI. */
   .item-name {
     width: 100%;
     font-size: 11px;
@@ -244,7 +247,7 @@
     background: transparent;
   }
 
-  :global(.scrollbar[data-orientation='vertical']) {
+  :global(.scrollbar[data-orientation="vertical"]) {
     width: 10px;
   }
 

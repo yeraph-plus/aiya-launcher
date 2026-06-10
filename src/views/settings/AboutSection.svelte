@@ -4,17 +4,16 @@
   import { ExternalLink } from '@lucide/svelte';
   import { m } from '../../paraglide/messages';
   import { locale } from '../../lib/i18n';
-  import { APP_NAME, AUTHOR, REPO_URL } from '../../lib/about';
 
-  /**
-   * About page. Reads name + version from the Tauri runtime so the values
-   * come straight from `tauri.conf.json` and stay in sync with the actual
-   * built app. Author and repository are static constants in `lib/about.ts`
-   * — left blank by default for the project owner to fill in.
-   */
   $effect(() => {
     void $locale;
   });
+
+export const APP_NAME = 'AIYA Launcher';
+
+export const AUTHOR = '';
+
+export const REPO_URL = '';
 
   let appName = $state(APP_NAME);
   let version = $state<string | null>(null);

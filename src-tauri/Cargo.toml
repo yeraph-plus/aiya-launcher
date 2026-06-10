@@ -2,9 +2,9 @@
 name = "aiya-launcher"
 version = "0.1.0"
 description = "A Windows taskbar quick launcher"
-authors = ["you"]
-license = ""
-repository = ""
+authors = ["yeraph"]
+license = "GPL"
+repository = "https://github.com/yeraph-plus/aiya-launcher"
 edition = "2021"
 rust-version = "1.77.2"
 
@@ -16,7 +16,7 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = ["tray-icon"] }
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
 tauri-plugin-single-instance = "2"
 tauri-plugin-global-shortcut = "2"
 tauri-plugin-autostart = "2"
@@ -36,6 +36,4 @@ base64 = "0.22"
 url = "2"
 runas = "1"
 tokio = { version = "1", features = ["fs"] }
-
-[target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.59", features = ["Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_System_Com", "Win32_System_Registry", "Win32_Foundation"] }
+winreg = "0.55"

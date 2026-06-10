@@ -1,6 +1,9 @@
 use std::os::windows::process::CommandExt;
 use std::path::Path;
 
+const CREATE_NO_WINDOW: u32 = 0x08000000;
+const DETACHED_PROCESS: u32 = 0x00000008;
+
 /// Pure validation for a `Shell` launcher item — format / required only.
 /// Filesystem existence (whether `startup_dir` actually points at a
 /// directory) is checked separately in `run_shell` so save-time validation
@@ -50,6 +53,7 @@ pub fn run_shell(
     }
 
     let mut cmd = std::process::Command::new("cmd.exe");
+    cmd.creation_flags(CREATE_NO_WINDOW | DETACHED_PROCESS);
     cmd.current_dir(dir);
     cmd.arg("/K");
     cmd.raw_arg(command_line);

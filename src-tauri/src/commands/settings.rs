@@ -1,16 +1,16 @@
 use tauri::{Emitter, State};
 
-use crate::commands::{run_browser, run_program, run_shell, run_system_app, run_webview};
+use crate::commands::{run_browser, run_explore, run_program, run_shell, run_system_app, run_webview};
 use crate::config_manager::{AppConfig, AppSettings, ConfigManager, Group, ItemType, LauncherItem};
 use crate::hotkey;
 
 #[tauri::command]
 pub fn get_config(config_mgr: State<ConfigManager>) -> Result<AppConfig, String> {
-    config_mgr
+    let config = config_mgr
         .config
         .lock()
-        .map(|c| c.clone())
-        .map_err(|e| e.to_string())
+        .unwrap_or_else(|poison| poison.into_inner());
+    Ok(config.clone())
 }
 
 fn emit_config_changed(app: &tauri::AppHandle) {
@@ -32,7 +32,10 @@ pub fn update_settings(
     // outlive the lock, so the hotkey-apply step at the end runs without
     // holding it.
     let (prev_locale, prev_enabled, prev_hotkey, new_locale, new_enabled, new_hotkey) = {
-        let mut config = config_mgr.config.lock().map_err(|e| e.to_string())?;
+        let mut config = config_mgr
+        .config
+        .lock()
+        .unwrap_or_else(|poison| poison.into_inner());
         let prev_locale = config.settings.locale.clone();
         let prev_enabled = config.settings.hotkey_enabled;
         let prev_hotkey = config.settings.hotkey.clone();
@@ -98,6 +101,7 @@ fn validate_item_for_group(group: &Group, item: &LauncherItem) -> Result<(), Str
             run_shell::validate_shell(&item.path, item.args.as_deref().unwrap_or(""))
         }
         ItemType::Webview => run_webview::validate_webview(&item.path),
+        ItemType::Explore => run_explore::validate_explore(&item.path),
     }
 }
 
@@ -108,7 +112,10 @@ pub fn add_group(
     group: Group,
 ) -> Result<(), String> {
     validate_group(&group)?;
-    let mut config = config_mgr.config.lock().map_err(|e| e.to_string())?;
+    let mut config = config_mgr
+        .config
+        .lock()
+        .unwrap_or_else(|poison| poison.into_inner());
     config.groups.push(group);
     drop(config);
     config_mgr.save_groups()?;
@@ -123,7 +130,10 @@ pub fn update_group(
     group: Group,
 ) -> Result<(), String> {
     validate_group(&group)?;
-    let mut config = config_mgr.config.lock().map_err(|e| e.to_string())?;
+    let mut config = config_mgr
+        .config
+        .lock()
+        .unwrap_or_else(|poison| poison.into_inner());
     if let Some(existing) = config.groups.iter_mut().find(|g| g.id == group.id) {
         *existing = group;
     }
@@ -139,7 +149,10 @@ pub fn remove_group(
     config_mgr: State<ConfigManager>,
     group_id: String,
 ) -> Result<(), String> {
-    let mut config = config_mgr.config.lock().map_err(|e| e.to_string())?;
+    let mut config = config_mgr
+        .config
+        .lock()
+        .unwrap_or_else(|poison| poison.into_inner());
     config.groups.retain(|g| g.id != group_id);
     drop(config);
     config_mgr.save_groups()?;
@@ -156,7 +169,10 @@ pub fn add_item(
     group_id: String,
     item: LauncherItem,
 ) -> Result<(), String> {
-    let mut config = config_mgr.config.lock().map_err(|e| e.to_string())?;
+    let mut config = config_mgr
+        .config
+        .lock()
+        .unwrap_or_else(|poison| poison.into_inner());
     let group = config
         .groups
         .iter_mut()
@@ -179,7 +195,10 @@ pub fn update_item(
     group_id: String,
     item: LauncherItem,
 ) -> Result<(), String> {
-    let mut config = config_mgr.config.lock().map_err(|e| e.to_string())?;
+    let mut config = config_mgr
+        .config
+        .lock()
+        .unwrap_or_else(|poison| poison.into_inner());
     let group = config
         .groups
         .iter_mut()
@@ -202,7 +221,10 @@ pub fn delete_item(
     group_id: String,
     item_id: String,
 ) -> Result<(), String> {
-    let mut config = config_mgr.config.lock().map_err(|e| e.to_string())?;
+    let mut config = config_mgr
+        .config
+        .lock()
+        .unwrap_or_else(|poison| poison.into_inner());
     if let Some(group) = config.groups.iter_mut().find(|g| g.id == group_id) {
         group.items.retain(|i| i.id != item_id);
     }

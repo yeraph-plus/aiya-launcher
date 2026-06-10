@@ -1,15 +1,13 @@
-/// Pure validation for a `Url` launcher item. We require a scheme (`://`)
-/// rather than allowlisting protocols so custom handlers like `vscode://`,
-/// `obsidian://`, or `file://` still work; bare strings like `example.com`
-/// are rejected because `opener::open` would silently treat them as paths.
-pub fn validate_browser(url: &str) -> Result<(), String> {
-    let trimmed = url.trim();
+/// Pure validation for a `Url` launcher item. Uses the `url` crate for
+/// proper RFC 3986 parsing, which supports all schemes (`http`, `https`,
+/// `mailto`, `steam`, `vscode`, …) while rejecting bare hostnames like
+/// `example.com` that `opener::open` would silently treat as paths.
+pub fn validate_browser(url_str: &str) -> Result<(), String> {
+    let trimmed = url_str.trim();
     if trimmed.is_empty() {
         return Err("URL is required".to_string());
     }
-    if !trimmed.contains("://") {
-        return Err("URL must include a scheme (e.g. https://...)".to_string());
-    }
+    url::Url::parse(trimmed).map_err(|e| format!("Invalid URL: {}", e))?;
     Ok(())
 }
 

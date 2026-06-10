@@ -1,6 +1,6 @@
 {
   "$schema": "https://inlang.com/schema/inlang-message-format",
-  "app_title": "Aiya 启动器",
+  "app_title": "AIYA LAUNCHER",
   "loading": "加载中...",
   "tooltip_disable_auto_hide": "关闭自动隐藏",
   "tooltip_enable_auto_hide": "开启自动隐藏",
@@ -80,7 +80,7 @@
   "modal_edit_group": "编辑分组",
   "modal_add_item": "添加启动项",
   "modal_edit_item": "编辑启动项",
-  "modal_item_subtitle": "类型：{type} — 分组：{group}",
+  "modal_item_subtitle": "{type} — {group}",
 
   "field_group_name": "分组名称",
   "field_launch_type": "启动类型",
@@ -153,7 +153,7 @@
 
   "settings_nav_general": "常规设置",
   "settings_nav_about": "关于",
-  "settings_section_groups": "启动项分组",
+  "settings_section_groups": "启动项设置",
   "settings_group_properties": "分组属性",
   "settings_group_items": "项目列表",
   "settings_empty_select_section": "请从左侧选择一个分组或栏目。",
@@ -164,5 +164,10 @@
   "about_repository": "项目仓库",
   "about_unknown": "未知",
   "about_no_repo": "未填写",
-  "webview_isolation_help": "在独立的 WebView 窗口中打开 — 不会调用系统浏览器。页面无法访问启动器 API，且每个项目的 Cookie 与存储都相互隔离。"
+  "webview_isolation_help": "在独立的 WebView 窗口中打开 — 不会调用系统浏览器。页面无法访问启动器 API，且每个项目的 Cookie 与存储都相互隔离。",
+
+  "launch_type_explore": "浏览（文件 / 文件夹）",
+  "item_type_explore": "打开文件",
+  "field_explore_path": "文件或文件夹路径",
+  "placeholder_explore_path": "C:\\Users\\...\\document.pdf 或 C:\\MyFolder"
 }

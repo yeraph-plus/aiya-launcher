@@ -36,7 +36,10 @@ pub fn run() {
             // Initialize config manager
             let config_mgr = ConfigManager::new(&app.handle());
             let (hotkey_str, hotkey_enabled, locale_str, always_on_top) = {
-                let config = config_mgr.config.lock().unwrap();
+                let config = config_mgr
+                    .config
+                    .lock()
+                    .unwrap_or_else(|poison| poison.into_inner());
                 (
                     config.settings.hotkey.clone(),
                     config.settings.hotkey_enabled,
@@ -83,16 +86,30 @@ pub fn run() {
             // Auto-hide on focus loss
             if let Some(window) = app.get_webview_window("main") {
                 let window_clone = window.clone();
+                // NOTE: This is the single window event handler for the main window.
+                // All window-level events (auto-hide, theme-aware tray icon, etc.)
+                // must be dispatched here — adding another on_window_event() call
+                // would replace this handler.
+                let tray_app = app.handle().clone();
                 window.on_window_event(move |event| {
-                    if let tauri::WindowEvent::Focused(false) = event {
-                        let state = window_clone.state::<ConfigManager>();
-                        let auto_hide = {
-                            let config = state.config.lock().unwrap();
-                            config.settings.auto_hide
-                        };
-                        if auto_hide {
-                            let _ = window_clone.hide();
+                    match event {
+                        tauri::WindowEvent::Focused(false) => {
+                            let state = window_clone.state::<ConfigManager>();
+                            let auto_hide = {
+                                let config = state
+                                    .config
+                                    .lock()
+                                    .unwrap_or_else(|poison| poison.into_inner());
+                                config.settings.auto_hide
+                            };
+                            if auto_hide {
+                                let _ = window_clone.hide();
+                            }
                         }
+                        tauri::WindowEvent::ThemeChanged(_) => {
+                            tray::update_tray_icon_for_current_theme(&tray_app);
+                        }
+                        _ => {}
                     }
                 });
             }
@@ -111,7 +128,10 @@ pub fn run() {
 
                 let title_locale = {
                     let state = settings_app.state::<ConfigManager>();
-                    let config = state.config.lock().unwrap();
+                    let config = state
+                        .config
+                        .lock()
+                        .unwrap_or_else(|poison| poison.into_inner());
                     config.settings.locale.clone()
                 };
 
@@ -157,6 +177,7 @@ pub fn run() {
             commands::settings::remove_group,
             commands::run_program::run_program,
             commands::run_browser::run_browser,
+            commands::run_explore::run_explore,
             commands::run_system_app::run_system_app,
             commands::run_shell::run_shell,
             commands::run_webview::run_webview,
